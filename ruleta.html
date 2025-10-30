@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleta de la suerte 🎡</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: radial-gradient(circle, #222, #000);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .ruleta {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 8px solid #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 5s ease-out;
+    }
+
+    .sector {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      background: red;
+      transform-origin: 100% 100%;
+      left: 50%;
+      top: 50%;
+    }
+
+    #flecha {
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 30px solid yellow;
+      position: absolute;
+      top: -40px;
+      left: calc(50% - 15px);
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #ff0055;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff3377;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎡 Ruleta de la Suerte 🎯</h1>
+  <div class="ruleta" id="ruleta">
+    <div id="flecha"></div>
+  </div>
+  <button onclick="girar()">Girar</button>
+  <div id="resultado"></div>
+
+  <script>
+    const opciones = ["Date 5 vueltas sobre ti mismo y bebe", "Tira otra vez", "Dame 1€", "Sigueme en ig", "Te doy 1€", "Te sigo en ig"];
+    const colores = ["#ff4757", "#ffa502", "#2ed573", "#1e90ff", "#9b59b6", "#eccc68"];
+    const ruleta = document.getElementById("ruleta");
+
+    // Crear sectores dinámicamente
+    for (let i = 0; i < opciones.length; i++) {
+      const sector = document.createElement("div");
+      sector.classList.add("sector");
+      sector.style.background = colores[i];
+      sector.style.transform = `rotate(${(360 / opciones.length) * i}deg) skewY(-${90 - 360 / opciones.length}deg)`;
+      ruleta.appendChild(sector);
+    }
+
+    let girando = false;
+
+    function girar() {
+      if (girando) return;
+      girando = true;
+
+      const vueltas = Math.floor(Math.random() * 5) + 5; // entre 5 y 10 vueltas
+      const gradoFinal = Math.floor(Math.random() * 360);
+      const rotacionTotal = vueltas * 360 + gradoFinal;
+
+      ruleta.style.transform = `rotate(${rotacionTotal}deg)`;
+
+      setTimeout(() => {
+        const angulo = (360 - (gradoFinal % 360)) % 360;
+        const sectorGanador = Math.floor(angulo / (360 / opciones.length));
+        document.getElementById("resultado").innerText = `Resultado: ${opciones[sectorGanador]}`;
+        girando = false;
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
